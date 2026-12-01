@@ -109,10 +109,10 @@ agent_files=(
 
 for file in "${agent_files[@]}"; do
     if [ -f "$ROOT_DIR/$file" ]; then
-        if grep -q "^tools:" "$ROOT_DIR/$file"; then
+        if rg -q "^# $(basename "$file" .md)$" "$ROOT_DIR/$file" && rg -q "^## Fetch$" "$ROOT_DIR/$file"; then
             pass "$file valid"
         else
-            fail "$file missing tools section"
+            fail "$file missing agent title or fetch contract"
         fi
     else
         fail "$file missing"
